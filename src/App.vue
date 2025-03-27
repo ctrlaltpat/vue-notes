@@ -1,24 +1,19 @@
 <template>
   <div class="notes">
-    <div class="top">
-      <div>
-        <span>&#10005;</span>
-        <span>—</span>
-        <span> &#10094;&#10095; </span>
-      </div>
-      <!-- TODO -->
-      <h5>title</h5>
-    </div>
+    <TopBar />
     <DragCol
-      height="100%"
+      height="calc(100% - 32px)"
       width="100%"
       :leftPercent="25"
       :slider-width="2"
       slider-bg-color="black"
     >
-      <template #left> </template>
+      <template #left>
+        <List :notes="notes" />
+      </template>
       <template #right>
-        <Tiptap v-model="content" />
+        <!-- <Tiptap v-model="content" /> -->
+        <VueQuill :placeholder="'Vue note...'" v-model.trim="content" />
         <!-- <code>{{ content }}</code> -->
       </template>
     </DragCol>
@@ -26,20 +21,45 @@
 </template>
 
 <script>
-import Tiptap from "./components/Tiptap.vue";
+import TopBar from "./components/TopBar.vue";
+import List from "./components/List.vue";
+// import Tiptap from "./components/Tiptap.vue";
+import VueQuill from "./components/VueQuill.vue";
 import { DragCol } from "vue-resizer";
 
 export default {
   name: "App",
   components: {
-    Tiptap,
+    TopBar,
+    List,
+    // Tiptap,
     DragCol,
+    VueQuill,
   },
   data() {
     return {
-      content: "vue notes",
+      content: "",
+      currentNote: {},
       notes: [],
     };
+  },
+  created() {
+    this.notes = [
+      {
+        _id: "32jrn2fqo453iwrgf",
+        title: "this is the title",
+        content:
+          "some content, some more content, even more content, yet anoteh rbit of content, and finally some content",
+        lastUpdated: "2025-03-27T13:10:32.918Z",
+      },
+      {
+        _id: "32jedwefv43943ff",
+        title: "this is the title",
+        content:
+          "some content, some more content, even more content, yet anoteh rbit of content, and finally some content",
+        lastUpdated: "2025-03-27T13:15:05.028Z",
+      },
+    ];
   },
 };
 </script>
@@ -49,48 +69,5 @@ export default {
   height: 80vh;
   border: 1px solid grey;
   border-radius: 10px;
-
-  .top {
-    display: flex;
-    align-items: center;
-    height: 24px;
-    background-color: rgb(50, 50, 50);
-    border-radius: 10px 10px 0 0;
-    padding: 4px;
-    div {
-      display: flex;
-      margin-right: 20px;
-      cursor: pointer;
-
-      span {
-        display: inline-block;
-        border-radius: 100%;
-        height: 14px;
-        width: 14px;
-        margin: 4px;
-        color: transparent;
-        font-size: 0.5rem;
-        font-weight: bold;
-        line-height: 1rem;
-      }
-      span:nth-child(1) {
-        background-color: #dc1a1a;
-      }
-      span:nth-child(2) {
-        background-color: rgb(248, 197, 63);
-      }
-      span:nth-child(3) {
-        background-color: rgb(14, 218, 14);
-      }
-      &:hover {
-        span:nth-child(3) {
-          color: rgb(82, 82, 82);
-        }
-      }
-    }
-    h5 {
-      font-weight: 400;
-    }
-  }
 }
 </style>
