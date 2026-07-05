@@ -1,25 +1,44 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root,
+[data-theme="dark"] {
+  --bg-primary: #242424;
+  --bg-secondary: #1a1a1a;
+  --bg-tertiary: #323232;
+  --bg-hover: #3a3a3a;
+  --text-primary: rgba(255, 255, 255, 0.87);
+  --text-secondary: #a0a0a0;
+  --text-muted: #737373;
+  --border-color: #525252;
+  --accent: #646cff;
+  --accent-hover: #535bf2;
+  --btn-bg: #3a3a3a;
+  --btn-hover: #4a4a4a;
+  --note-active: #3a3a4a;
+  --danger: #dc1a1a;
+  --warning: rgb(248, 197, 63);
+  --success: rgb(14, 218, 14);
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-tertiary: #e8e8e8;
+  --bg-hover: #eeeeee;
+  --text-primary: #213547;
+  --text-secondary: #555;
+  --text-muted: #999;
+  --border-color: #d0d0d0;
+  --accent: #646cff;
+  --accent-hover: #747bff;
+  --btn-bg: #e8e8e8;
+  --btn-hover: #d5d5d5;
+  --note-active: #e8e8ff;
+  --danger: #dc1a1a;
+  --warning: rgb(248, 197, 63);
+  --success: rgb(14, 218, 14);
 }
-a:hover {
-  color: #535bf2;
+
+* {
+  box-sizing: border-box;
 }
 
 body {
@@ -28,6 +47,25 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: inherit;
+}
+a:hover {
+  color: var(--accent-hover);
 }
 
 #app {
@@ -37,15 +75,27 @@ body {
   text-align: center;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
+button {
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  background-color: var(--btn-bg);
+  color: var(--text-primary);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+button:hover {
+  background-color: var(--btn-hover);
+}
+button:active {
+  transform: scale(0.97);
+}
+
+/* ── Mobile ── */
+@media (max-width: 767px) {
+  #app {
+    width: 100vw;
+    padding: 0.5rem;
   }
 }
