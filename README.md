@@ -18,6 +18,7 @@ A clean, responsive note-taking app built with **Vue 3**, **Vite**, and **Quill*
 |-------|------|
 | Framework | Vue 3 (Options API) |
 | Build | Vite 6 |
+| Package manager | npm |
 | Editor | VueQuill (Quill) |
 | Markdown export | Turndown |
 | Split pane | vue-resizer |
@@ -26,10 +27,10 @@ A clean, responsive note-taking app built with **Vue 3**, **Vite**, and **Quill*
 ## Getting started
 
 ```bash
-pnpm install
-pnpm dev        # http://localhost:5173
-pnpm build      # production build → dist/
-pnpm preview    # preview production build
+npm install
+npm run dev     # http://localhost:5173
+npm run build   # production build → dist/
+npm run preview # preview production build
 ```
 
 ## Deploying on Dokploy
@@ -48,12 +49,17 @@ git push -u origin main
 
 ### 2. Create an application in Dokploy
 
-1. Go to your Dokploy dashboard → **Create Application**
+1. Go to your Dokploy dashboard → **Create Application** (or edit existing)
 2. Connect your Git provider and select the repo
-3. **Important**: set **Build Type** to **Dockerfile** (not the default Nixpacks)
-4. Set the **Build Context** to the repo root (default)
-5. Map port **80** (the container listens on 80)
-6. _Optional_ — add a custom domain
+3. **Critical**: set these fields:
+
+   | Setting | Value |
+   |---------|-------|
+   | **Build Type** | **Dockerfile** |
+   | Build Context | `/` (repo root) |
+   | **Port** | **80** |
+
+4. _Optional_ — add a custom domain
 
 ### 3. Deploy
 
